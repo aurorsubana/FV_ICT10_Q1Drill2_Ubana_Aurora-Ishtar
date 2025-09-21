@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Drill 2: BIS</title>
+        <link rel="stylesheet" href="https://pyscript.net/releases/2025.8.1/core.css" />
+        <script type="module" src="https://pyscript.net/releases/2025.8.1/core.js"></script>
+        <style>
+            body {
+                background: linear-gradient(135deg, #e5e6ea 0%, #bfc2c7 100%);
+                min-height: 100vh;
+                margin: 0;
+            }
+            .container1 {
+                text-align: center;
+                margin: 48px auto 24px auto;
+                max-width: 480px;
+                background: #5a5d6c;
+                border-radius: 18px;
+                box-shadow: 0 6px 24px rgba(90,93,108,0.10);
+                padding: 36px 28px 20px 28px;
+                color: #fff;
+            }
+            .container1 h1 {
+                margin-bottom: 0.5em;
+                letter-spacing: 2px;
+                text-shadow: 1px 1px 8px #383a42;
+            }
+            .container1 p {
+                margin-top: 0;
+                color: #d1d2d6;
+                font-size: 1.1em;
+            }
+            .container2 {
+                margin: 0 auto;
+                max-width: 420px;
+                background: #f4f5f7;
+                border-radius: 14px;
+                box-shadow: 0 2px 12px rgba(90,93,108,0.08);
+                padding: 28px 20px;
+            }
+            .info-form {
+                display: flex;
+                flex-direction: column;
+                gap: 18px;
+            }
+            .info-form label {
+                font-weight: bold;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                color: #44474f;
+            }
+            .info-form input[type="text"],
+            .info-form input[type="number"] {
+                width: 100%;
+                padding: 8px;
+                border-radius: 6px;
+                border: 1px solid #b6b6b6;
+                background: #e5e6ea;
+                color: #222;
+            }
+            .button-row {
+                display: flex;
+                justify-content: center;
+                gap: 16px;
+                margin: 24px 0 0 0;
+            }
+            .button-row button {
+                border: none;
+                border-radius: 20px;
+                padding: 10px 28px;
+                font-size: 1rem;
+                font-weight: bold;
+                cursor: pointer;
+                transition: background 0.2s;
+            }
+            .button-row .generate-btn {
+                background: #5a5d6c;
+                color: #fff;
+            }
+            .button-row .generate-btn:hover {
+                background: #383a42;
+            }
+            .button-row .clear-btn {
+                background: #d1d2d6;
+                color: #333;
+            }
+            .button-row .clear-btn:hover {
+                background: #bfc2c7;
+            }
+            #output {
+                text-align: center;
+                font-weight: bold;
+                margin-top: 18px;
+                min-height: 32px;
+                color: #383a42;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container1">
+            <h1>Welcome!</h1>
+            <p>
+                Fill out your basic information below.
+            </p>
+        </div>
+
+        <div class="container2">
+            <form class="info-form" onsubmit="return false;">
+                <label for="name">Name:
+                    <input type="text" id="name" />
+                </label>
+                <label for="age">Age:
+                    <input type="number" id="age" />
+                </label>
+                <label for="school">School:
+                    <input type="text" id="school" />
+                </label>
+                <div class="button-row">
+                    <button type="button" py-click="display_info" class="generate-btn">
+                        Generate Message
+                    </button>
+                    <button type="button" py-click="clear_content" class="clear-btn">
+                        Clear Content
+                    </button>
+                </div>
+            </form>
+            <div id="output"></div>
+        </div>
+        <script type="py" src="main.py"></script>
+    </body>
+</html>
